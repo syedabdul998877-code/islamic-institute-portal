@@ -143,9 +143,22 @@ export const defaults = {
     needs: [{ text: "Running courses and workshops" }, { text: "Preparing learning materials" }, { text: "Reaching more students online" }],
     boxTitle: "Give your Sadaqah & Donations",
     boxText: "Send your donation by UPI using GPay, PhonePe, Paytm or any UPI app. May Allah accept it from you.",
-    upiNumber: "8500911812",
+    upiNumber: "7981590010",
     upiId: "",
     payeeName: "Lover of Deen Institution Online",
+    quote: "“The best of people are those who are most beneficial to people.” — Prophet Muhammad ﷺ",
+    amounts: ["500", "1000", "2500", "5000"],
+    causes: [
+      { amount: "₹500", text: "Covers one student's monthly class fee" },
+      { amount: "₹1,000", text: "Provides books and learning materials for a student" },
+      { amount: "₹2,500", text: "Runs a free online workshop for 25 students" },
+      { amount: "₹5,000", text: "Supports a month of teaching for one class" },
+    ],
+    monthlyNote: "Want to give a little every month? Tell us on WhatsApp and we will set it up with you.",
+    bankName: "",
+    bankAccount: "",
+    bankIfsc: "",
+    bankBranch: "",
   },
 };
 
