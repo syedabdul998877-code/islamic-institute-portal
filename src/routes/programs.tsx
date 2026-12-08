@@ -22,7 +22,7 @@ function Page() {
                 <article key={i} className="flex flex-col rounded-t-[3rem] rounded-b-xl border border-border bg-card p-6 pt-10 shadow-elegant">
                   <h3 className="font-display text-lg font-bold text-primary">{p.title}</h3>
                   <p className="mt-3 flex-1 text-sm text-muted-foreground">{p.summary}</p>
-                  <dl className="mt-4 space-y-1 text-xs"><div><dt className="inline font-semibold text-gold">For: </dt><dd className="inline text-foreground/80">{p.audience}</dd></div><div><dt className="inline font-semibold text-gold">Format: </dt><dd className="inline text-foreground/80">{p.format}</dd></div></dl>
+                  <dl className="mt-4 space-y-1 text-xs"><div><dt className="inline font-semibold text-gold">For: </dt><dd className="inline text-foreground/80">{p.audience}</dd></div><div><dt className="inline font-semibold text-gold">Format: </dt><dd className="inline text-foreground/80">{p.format}</dd></div>{p.fee ? <div><dt className="inline font-semibold text-gold">Fee: </dt><dd className="inline font-semibold text-primary">{p.fee}</dd></div> : null}</dl>
                   <Link to="/contact" className="mt-5 rounded-full bg-primary py-2 text-center text-sm font-semibold text-primary-foreground hover:bg-primary/90">Enquire</Link>
                 </article>
               ))}

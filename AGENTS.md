@@ -31,3 +31,6 @@ use the editor.
 
 - Site-wide header/footer live in src/components/site and wrap <Outlet /> in __root.tsx; why: one shared layout.
 - Programme/post/value content lives in src/components/site/data.ts; why: one place to edit copy.
+
+- Admin editor is generic: src/components/admin/ContentEditor.tsx renders any section of `defaults` in data.ts; add a field to defaults and it appears in the admin automatically. Why: owner must edit everything without code changes.
+- Admin uploads go to the private `media` bucket and are stored as 10-year signed URLs (public buckets are blocked in this workspace).

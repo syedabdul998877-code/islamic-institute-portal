@@ -32,7 +32,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-gold/20 py-5 text-center text-xs text-primary-foreground/60">
-        © {new Date().getFullYear()} {s.siteName} {s.subtitle}
+        © {new Date().getFullYear()} {s.siteName} {s.subtitle} · <Link to="/admin" className="hover:text-gold">Admin</Link>
       </div>
     </footer>
   );
