@@ -48,7 +48,7 @@ export function SiteHeader() {
       <nav
         aria-label="Mobile"
         aria-hidden={!open}
-        className={`islamic-pattern fixed inset-y-0 right-0 z-50 w-[70vw] max-w-sm overflow-y-auto border-l-2 border-gold/60 bg-primary shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? "translate-x-0" : "translate-x-full"}`}
+        className={`islamic-pattern fixed inset-y-0 right-0 z-50 w-[70vw] max-w-sm overflow-y-auto border-l-2 border-gold/60 bg-primary shadow-2xl duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? "visible translate-x-0" : "invisible translate-x-full shadow-none"} transition-[transform,visibility]`}
       >
         <div className="flex items-center justify-between border-b border-gold/30 px-5 py-4">
           <span className="font-display text-sm font-bold tracking-widest text-gold">MENU</span>

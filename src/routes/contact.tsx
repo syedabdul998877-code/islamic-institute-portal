@@ -25,7 +25,7 @@ function Page() {
   return (
     <>
       <PageHero eyebrow="Contact Us" title="Get in Touch" text={c.intro} />
-      <section className="mx-auto grid max-w-5xl gap-6 px-6 py-20 sm:grid-cols-2 md:grid-cols-3">
+      <section className="mx-auto grid max-w-5xl gap-5 px-5 py-14 sm:px-6 sm:py-20 sm:grid-cols-2 md:grid-cols-3">
         {options.map((o) => {
           const inner = (<><p className="text-3xl">{o.icon}</p><p className="mt-2 font-display text-lg font-bold text-primary">{o.k}</p><p className="mt-3 break-words text-muted-foreground">{o.v}</p></>);
           return o.href ? (
