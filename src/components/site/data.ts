@@ -127,6 +127,12 @@ export const defaults = {
       { title: "The Etiquette of Reciting the Qur’an", category: "Qur’an", date: "Coming soon", text: "", image: "" },
       { title: "Building Consistency in Salah", category: "Salah", date: "Coming soon", text: "", image: "" },
       { title: "Lessons from the Seerah for Daily Life", category: "Seerah", date: "Coming soon", text: "", image: "" },
+      { title: "New Tajweed & Nazirah Batch Opening", category: "Announcement", date: "Admissions open", text: "A fresh 30-day online Tajweed batch begins soon, in sha Allah. Sisters and brothers of all ages are welcome. Enquire on WhatsApp to reserve your seat.", image: "" },
+      { title: "Juz 30 Memorisation Programme", category: "Hifz", date: "Enrolling now", text: "Memorise Juz ʿAmma with correct Tajweed over six months, with daily revision and caring teachers.", image: "" },
+      { title: "Ramadan Preparation Series", category: "Ramadan", date: "Before Ramadan", text: "Short daily lessons on the virtues, fiqh and spirit of Ramadan so we enter the blessed month ready.", image: "" },
+      { title: "Learn Namaz the Sunnah Way", category: "Salah", date: "Ongoing", text: "Step-by-step Salah training for children and adults, from wudu to the final salam.", image: "" },
+      { title: "Islamic Q&A Group", category: "Community", date: "Ongoing", text: "Join our moderated Q&A group to ask questions and learn from respected Ulama.", image: "" },
+      { title: "Seerat-un-Nabi ﷺ Workshop", category: "Seerah", date: "Coming soon", text: "A three-day workshop on the life of the Prophet ﷺ and lessons for our families today.", image: "" },
     ],
   },
   contact: {
@@ -135,8 +141,11 @@ export const defaults = {
   donate: {
     intro: "Your support helps the institution continue its educational work.",
     needs: [{ text: "Running courses and workshops" }, { text: "Preparing learning materials" }, { text: "Reaching more students online" }],
-    boxTitle: "Secure online giving coming soon",
-    boxText: "Until then, please contact us to learn how you can contribute.",
+    boxTitle: "Give your Sadaqah & Donations",
+    boxText: "Send your donation by UPI using GPay, PhonePe, Paytm or any UPI app. May Allah accept it from you.",
+    upiNumber: "8500911812",
+    upiId: "",
+    payeeName: "Lover of Deen Institution Online",
   },
 };
 

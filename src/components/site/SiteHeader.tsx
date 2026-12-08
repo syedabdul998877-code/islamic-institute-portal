@@ -1,12 +1,21 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useContent } from "@/lib/content";
 import { navLinks } from "./data";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const settings = useContent("settings");
+  useEffect(() => {
+    if (!open) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+  }, [open]);
   return (
+    <>
     <header className="sticky top-0 z-50 border-b-2 border-gold/60 bg-card/95 backdrop-blur-md">
       <div className="h-1 bg-gold-gradient" />
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
@@ -22,7 +31,7 @@ export function SiteHeader() {
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
-          className="flex h-12 w-12 flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-gold bg-primary shadow-elegant "
+          className="flex h-12 w-12 flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-gold bg-primary relative z-[60] shadow-elegant"
         >
           <span className={`h-0.5 w-6 rounded bg-gold transition-transform ${open ? "translate-y-2 rotate-45" : ""}`} />
           <span className={`h-0.5 w-6 rounded bg-gold transition-opacity ${open ? "opacity-0" : ""}`} />
@@ -30,17 +39,30 @@ export function SiteHeader() {
         </button>
         </div>
       </div>
-      {open && (
-        <nav className="border-t border-gold/40 bg-primary islamic-pattern" aria-label="Mobile">
-          <div className="mx-auto grid max-w-7xl px-4 py-4 sm:grid-cols-2 sm:gap-x-8">
-            {navLinks.map((l) => (
-              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="border-b border-gold/20 py-3 font-display text-sm font-semibold tracking-wide text-primary-foreground hover:text-gold">
-                {l.label}
-              </Link>
-            ))}
-          </div>
-        </nav>
-      )}
     </header>
+      <div
+        onClick={() => setOpen(false)}
+        aria-hidden="true"
+        className={`fixed inset-0 z-40 bg-black/50 backdrop-blur-sm transition-opacity duration-300 ease-out ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      />
+      <nav
+        aria-label="Mobile"
+        aria-hidden={!open}
+        className={`islamic-pattern fixed inset-y-0 right-0 z-50 w-[70vw] max-w-sm overflow-y-auto border-l-2 border-gold/60 bg-primary shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? "translate-x-0" : "translate-x-full"}`}
+      >
+        <div className="flex items-center justify-between border-b border-gold/30 px-5 py-4">
+          <span className="font-display text-sm font-bold tracking-widest text-gold">MENU</span>
+          <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/60 text-xl text-gold">×</button>
+        </div>
+        <div className="grid px-5 py-2">
+          {navLinks.map((l) => (
+            <Link key={l.to} to={l.to} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} className="border-b border-gold/20 py-3.5 font-display text-sm font-semibold tracking-wide text-primary-foreground transition-colors hover:text-gold">
+              {l.label}
+            </Link>
+          ))}
+          <Link to="/donate" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} className="my-5 rounded-full bg-gold-gradient py-3 text-center font-display text-sm font-bold tracking-wider text-accent-foreground">Donate</Link>
+        </div>
+      </nav>
+    </>
   );
 }
