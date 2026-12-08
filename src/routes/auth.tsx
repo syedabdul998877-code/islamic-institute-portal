@@ -21,8 +21,7 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const settings = useContent("settings");
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"in" | "up">("in");
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ kind: "error" | "info"; text: string } | null>(null);
@@ -31,43 +30,33 @@ function AuthPage() {
     e.preventDefault();
     setBusy(true);
     setMsg(null);
-    if (mode === "in") {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      setBusy(false);
-      if (error) return setMsg({ kind: "error", text: error.message });
-      navigate({ to: "/admin" });
-    } else {
-      const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/auth` } });
-      setBusy(false);
-      if (error) return setMsg({ kind: "error", text: error.message });
-      if (data.session) navigate({ to: "/admin" });
-      else setMsg({ kind: "info", text: "Check your email to confirm your account, then sign in." });
-    }
+    const email = `${username.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "")}@admin.loverofdeen.app`;
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    setBusy(false);
+    if (error) return setMsg({ kind: "error", text: "Wrong username or password." });
+    navigate({ to: "/admin" });
   }
 
   return (
     <div className="islamic-pattern flex min-h-screen items-center justify-center bg-primary px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-gold/50 bg-card p-8 shadow-elegant">
         <img src={settings.logo} alt="Lover of Deen logo" className="mx-auto h-28 w-auto" />
-        <h1 className="mt-6 text-center font-display text-2xl font-bold text-primary">{mode === "in" ? "Admin sign in" : "Create admin account"}</h1>
+        <h1 className="mt-6 text-center font-display text-2xl font-bold text-primary">Admin sign in</h1>
         <p className="mt-2 text-center text-sm text-muted-foreground">
-          {mode === "in" ? "Manage every page of your website." : "The first account created becomes the site admin."}
+          Manage every page of your website.
         </p>
         <form onSubmit={submit} className="mt-6 space-y-4">
-          <label className="block text-sm font-medium">Email
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2.5 outline-hidden focus:ring-2 focus:ring-gold" />
+          <label className="block text-sm font-medium">Username
+            <input type="text" autoComplete="username" autoCapitalize="none" required value={username} onChange={(e) => setUsername(e.target.value)} className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2.5 outline-hidden focus:ring-2 focus:ring-gold" />
           </label>
           <label className="block text-sm font-medium">Password
-            <input type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2.5 outline-hidden focus:ring-2 focus:ring-gold" />
+            <input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2.5 outline-hidden focus:ring-2 focus:ring-gold" />
           </label>
           {msg && <p className={`rounded-lg px-3 py-2 text-sm ${msg.kind === "error" ? "bg-destructive/10 text-destructive" : "bg-gold/15 text-primary"}`}>{msg.text}</p>}
           <button disabled={busy} className="w-full rounded-full bg-gold-gradient py-3 font-display text-sm font-bold tracking-wider text-accent-foreground shadow-elegant disabled:opacity-60">
-            {busy ? "Please wait…" : mode === "in" ? "Sign in" : "Create account"}
+            {busy ? "Please wait…" : "Sign in"}
           </button>
         </form>
-        <button type="button" onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(null); }} className="mt-4 w-full text-center text-sm text-primary underline-offset-4 hover:underline">
-          {mode === "in" ? "No account yet? Create one" : "Already have an account? Sign in"}
-        </button>
       </div>
     </div>
   );
