@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SectionTitle } from "@/components/site/PageHero";
 import { useContent } from "@/lib/content";
 import { pageHead } from "@/lib/head";
@@ -10,6 +10,8 @@ export const Route = createFileRoute("/programs")({
 
 function Page() {
   const c = useContent("programmes");
+  const settings = useContent("settings");
+  const wa = (title: string) => `https://wa.me/${settings.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Assalamu Alaikum wa Rahmatullahi wa Barakatuh 🌙\n\nI came across the *${title}* at Lover of Deen Institution Online and my heart is inclined to learn, in sha Allah. Could you kindly share the details — schedule, fee and how to join?\n\nJazakAllahu Khairan 🤍`)}`;
   return (
     <>
       <PageHero eyebrow="Courses and Programmes" title="Courses & Activities" text={c.intro} />
@@ -23,7 +25,7 @@ function Page() {
                   <h3 className="font-display text-lg font-bold text-primary">{p.title}</h3>
                   <p className="mt-3 flex-1 text-sm text-muted-foreground">{p.summary}</p>
                   <dl className="mt-4 space-y-1 text-xs"><div><dt className="inline font-semibold text-gold">For: </dt><dd className="inline text-foreground/80">{p.audience}</dd></div><div><dt className="inline font-semibold text-gold">Format: </dt><dd className="inline text-foreground/80">{p.format}</dd></div>{p.fee ? <div><dt className="inline font-semibold text-gold">Fee: </dt><dd className="inline font-semibold text-primary">{p.fee}</dd></div> : null}</dl>
-                  <Link to="/contact" className="mt-5 rounded-full bg-primary py-2 text-center text-sm font-semibold text-primary-foreground hover:bg-primary/90">Enquire</Link>
+                  <a href={wa(p.title)} target="_blank" rel="noopener noreferrer" className="mt-5 rounded-full bg-primary py-2 text-center text-sm font-semibold text-primary-foreground hover:bg-primary/90">Enquire on WhatsApp</a>
                 </article>
               ))}
             </div>

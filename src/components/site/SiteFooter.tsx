@@ -25,8 +25,8 @@ export function SiteFooter() {
         <div>
           <p className="font-display font-semibold text-gold">Get in Touch</p>
           <ul className="mt-4 space-y-2 text-sm text-primary-foreground/80">
-            <li>Email: {s.email}</li>
-            <li>Phone / WhatsApp: {s.phone}</li>
+            <li>Email: <a href={`mailto:${s.email}`} className="hover:text-gold">{s.email}</a></li>
+            <li>Phone / WhatsApp: <a href={`https://wa.me/${s.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="hover:text-gold">{s.phone}</a></li>
             <li>{s.social}</li>
           </ul>
         </div>

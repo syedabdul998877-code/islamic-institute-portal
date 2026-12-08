@@ -22,8 +22,9 @@ export const defaults = {
     subtitle: "Institution Online",
     tagline: "Knowledge | Character | A Brighter Tomorrow",
     footerText: "Supporting accessible Islamic learning through programmes, resources and community service.",
-    email: "[to be confirmed]",
-    phone: "[to be confirmed]",
+    email: "loverofdeeninstiononline56@gmail.com",
+    phone: "+91 85009 11812",
+    whatsapp: "918500911812",
     social: "Instagram · Facebook · YouTube",
   },
   home: {
