@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Site-wide header/footer live in src/components/site and wrap <Outlet /> in __root.tsx; why: one shared layout.
+- Programme/post/value content lives in src/components/site/data.ts; why: one place to edit copy.
